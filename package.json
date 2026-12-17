@@ -1,0 +1,19 @@
+{
+  "name": "reto-automatizacion-playwright",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "bddgen && playwright test"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "playwright-bdd": "^9.2.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2"
+  }
+}

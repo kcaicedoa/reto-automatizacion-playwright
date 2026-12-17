@@ -1,0 +1,16 @@
+{
+    "mail":"kevinprueba@gmail.com",
+    "password":"Prueba123##",
+    "country":"United States",
+    "state":"California",
+    "city":"San Francisco",
+    "address":"Main St",
+    "postalCode":"94105",
+    "phone":"1234567890",
+    "typeCreditCard": "Visa",
+    "carddHolderName": "Barabara Gordon",
+    "cardNumber": "4485564059489345",
+    "exprationMonth": "04",
+    "expirationYear": "2039",
+    "cvv": "123"
+}
