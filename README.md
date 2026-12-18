@@ -58,7 +58,26 @@ npx playwright test src/features/register.feature
 npx playwright test src/features/purchaseProcess.feature
 ```
 
-La configuracion usa un unico worker, ejecuta las pruebas con navegador visible y desactiva el modo headless.
+La configuracion usa un unico worker, ejecuta las pruebas con navegador visible y desactiva el modo headless. En CI se permiten hasta dos reintentos por prueba y se fuerza la variable `CI=true`.
+
+## Integracion continua con Azure Pipelines
+
+El archivo `azure-pipelines.yml` configura la ejecucion automatica del proyecto al publicar cambios en la rama `main`.
+
+El pipeline realiza los siguientes pasos:
+
+- Obtiene el codigo fuente.
+- Instala Node.js 26.x.
+- Ejecuta `npm ci` para instalar las dependencias del proyecto.
+- Instala Chromium, Firefox y WebKit con sus dependencias del sistema.
+- Ejecuta `npm test`, que genera las pruebas BDD y las ejecuta en los tres navegadores configurados.
+- Publica los resultados JUnit y los marca como obligatorios para el resultado de la tarea.
+- Publica el reporte HTML como artefacto `playwright-report`.
+- Publica capturas y trazas como artefacto `playwright-evidencias`.
+
+Los resultados y artefactos se generan aunque alguna prueba falle, gracias a la condicion `succeededOrFailed()`.
+
+Para ejecutar el pipeline se debe disponer de un agente autoalojado registrado en el pool `Default`.
 
 ## Reportes y evidencias
 
