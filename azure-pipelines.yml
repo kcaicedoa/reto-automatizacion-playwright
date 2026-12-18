@@ -1,0 +1,64 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  CI: 'true'
+
+steps:
+
+  # Descargar repositorio
+  - checkout: self
+    clean: true
+
+  # Instalar Node.js
+  - task: NodeTool@0
+    displayName: 'Instalar Node.js'
+    inputs:
+      versionSpec: '22.x'
+
+  # Instalar dependencias
+  - script: npm ci
+    displayName: 'Instalar dependencias'
+
+  # Instalar navegadores
+  - script: npx playwright install --with-deps
+    displayName: 'Instalar navegadores Playwright'
+
+  # Generar escenarios BDD yEjecutar pruebas
+  - script: npm test
+    displayName: 'Generar escenarios  BDD y Ejecutar pruebas Playwright'
+    env:
+      CI: $(CI)
+
+  # Publicar resultados JUnit
+  - task: PublishTestResults@2
+    displayName: 'Publicar resultados de pruebas'
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: 'JUnit'
+      testResultsFiles: 'results.xml'
+      searchFolder: '$(System.DefaultWorkingDirectory)/test-results'
+      mergeTestResults: true
+      failTaskOnFailedTests: true
+      testRunTitle: 'Playwright Cucumber BDD'
+
+  # Publicar reporte HTML
+  - task: PublishPipelineArtifact@1
+    displayName: 'Publicar reporte Playwright'
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: '$(System.DefaultWorkingDirectory)/playwright-report'
+      artifact: 'playwright-report'
+      publishLocation: 'pipeline'
+
+  # Publicar evidencias
+  - task: PublishPipelineArtifact@1
+    displayName: 'Publicar screenshots y traces'
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: '$(System.DefaultWorkingDirectory)/test-results'
+      artifact: 'playwright-evidencias'
+      publishLocation: 'pipeline'
