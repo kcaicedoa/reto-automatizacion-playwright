@@ -2,7 +2,7 @@ trigger:
 - main
 
 pool:
-  vmImage: ubuntu-latest
+  name: Default
 
 variables:
   CI: 'true'
@@ -17,7 +17,7 @@ steps:
   - task: NodeTool@0
     displayName: 'Instalar Node.js'
     inputs:
-      versionSpec: '22.x'
+      versionSpec: '26.x'
 
   # Instalar dependencias
   - script: npm ci
